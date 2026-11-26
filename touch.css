@@ -1,0 +1,21 @@
+/* Touch overlay — only shown when body.has-touch (set by touch.js). */
+.touch-cluster { display: none; }
+body.has-touch .touch-cluster {
+  display: flex; flex-direction: column; gap: 10px; align-items: center;
+  position: fixed; bottom: 18px; z-index: 60; touch-action: none;
+}
+body.has-touch .touch-cluster.left { left: 14px; }
+body.has-touch .touch-cluster.right { right: 14px; }
+body.has-touch .touch-row { display: flex; gap: 10px; }
+body.has-touch .touch-btn {
+  width: 58px; height: 58px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.55);
+  background: rgba(12,18,28,.55); color: #fff;
+  font-size: 22px; font-weight: 700; line-height: 1;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+body.has-touch .touch-btn.wide { width: 76px; height: 52px; border-radius: 14px; font-size: 16px; }
+body.has-touch .touch-btn.small { height: 40px; font-size: 13px; }
+body.has-touch .touch-btn.on { background: rgba(255,176,32,.75); color: #1a1206; }
+body.has-touch { touch-action: none; overscroll-behavior: none; }
