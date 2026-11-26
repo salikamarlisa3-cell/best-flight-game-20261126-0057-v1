@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora Pass — a golden-hour flight game</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="scene-container"></div>
+
+<!-- Flight data readouts, always on while flying -->
+<div id="hud" class="hidden">
+  <div id="hud-flight" class="panel">
+    <div class="readout"><span class="label">ALT</span><span id="hud-alt" class="value">0 m</span></div>
+    <div class="readout"><span class="label">SPD</span><span id="hud-spd" class="value">0 km/h</span></div>
+    <div class="readout"><span class="label">HDG</span><span id="hud-hdg" class="value">000°</span></div>
+  </div>
+
+  <div id="hud-objective" class="panel">
+    <div id="objective-label">NEXT RING</div>
+    <div id="objective-line"><span id="objective-arrow">➤</span><span id="objective-dist">0 m</span></div>
+  </div>
+
+  <div id="hud-score" class="panel">
+    <div class="readout"><span class="label">SCORE</span><span id="hud-points" class="value">0</span></div>
+    <div class="readout"><span class="label">TIME</span><span id="hud-time" class="value">4:00</span></div>
+    <div class="readout"><span class="label">RINGS</span><span id="hud-rings" class="value">0 / 12</span></div>
+  </div>
+
+  <div id="banner" class="hidden"></div>
+
+  <div id="cockpit">
+    <canvas id="instruments" width="620" height="215"></canvas>
+    <div id="fuel-wrap">
+      <div class="label">FUEL</div>
+      <div id="fuel-track"><div id="fuel-fill"></div></div>
+      <div id="fuel-note">land at Aurora Field to refuel</div>
+    </div>
+  </div>
+</div>
+
+<!-- Title screen -->
+<div id="menu">
+  <div id="menu-card">
+    <div id="menu-kicker">SOLSTICE ARCHIPELAGO · GOLDEN HOUR</div>
+    <h1>AURORA PASS</h1>
+    <p id="menu-story">The mail plane is yours for one evening run. Thread all
+      <strong>12 aurora rings</strong> scattered over the islands before the light,
+      the clock and your fuel run out — and mind the ridges: out here the terrain
+      always wins an argument.</p>
+    <div id="controls-grid">
+      <div><span class="key">W</span><span class="key">S</span> throttle up / down</div>
+      <div><span class="key">↑</span><span class="key">↓</span> climb / dive</div>
+      <div><span class="key">←</span><span class="key">→</span> bank &amp; turn</div>
+      <div><span class="key">Q</span><span class="key">E</span> rudder nudge</div>
+      <div><span class="key">B</span> air brake</div>
+      <div><span class="key">Drag mouse</span> fine stick control</div>
+    </div>
+    <button id="btn-fly" type="button">TAKE OFF</button>
+    <div id="menu-foot">Rings pay +150 and buy back time &amp; fuel. A gentle touchdown on the
+      runway refuels you — a rough one ends the run.</div>
+  </div>
+</div>
+
+<!-- End-of-run sheet -->
+<div id="endpanel" class="hidden">
+  <div id="end-card">
+    <h2 id="end-title">MISSION COMPLETE</h2>
+    <p id="end-detail"></p>
+    <div id="end-score"></div>
+    <button id="btn-again" type="button">FLY AGAIN</button>
+  </div>
+</div>
+
+<div id="testlog" class="hidden"></div>
+
+<script src="vendor/three.min.js"></script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
